@@ -1,0 +1,15 @@
+#                                                                              --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name             accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- -----   -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+NiFe-hyd_HybE        PF11939.14   147 c23303msp2|gene1011.t1 -             65      0.22   12.0   0.0   1   1   8.2e-06      0.23   12.0   0.0    93   112    12    31     5    56 0.78 [NiFe]-hydrogenase assembly, chaperone, HybE
+NiFe-hyd_HybE        PF11939.14   147 c2466p11|gene1011.t1 -             65      0.22   12.0   0.0   1   1   8.2e-06      0.23   12.0   0.0    93   112    12    31     5    56 0.78 [NiFe]-hydrogenase assembly, chaperone, HybE
+#
+# Program:         hmmscan
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SCAN
+# Query file:      og_fastas/OG0030288.fa
+# Target file:     /scratch/dfranco/funannotate_db/Pfam-A.hmm
+# Option settings: hmmscan --domtblout pfam/OG0030288_pfam.domtblout --cpu 8 /scratch/dfranco/funannotate_db/Pfam-A.hmm og_fastas/OG0030288.fa 
+# Current dir:     /scratch/dfranco/orthofinder_run2/functional_annotation_local_ogs
+# Date:            Wed Mar 25 16:08:25 2026
+# [ok]

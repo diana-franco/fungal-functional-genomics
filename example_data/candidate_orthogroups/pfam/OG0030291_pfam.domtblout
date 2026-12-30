@@ -1,0 +1,15 @@
+#                                                                              --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name             accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- -----   -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+SR-25                PF10500.15   226 c23303msp2|gene1096.t1 -            117         4    7.5  12.4   1   1   0.00017       4.7    7.3  12.4    38    82    49    93     4   110 0.54 Nuclear RNA-splicing-associated protein
+SR-25                PF10500.15   226 c2466p11|gene1096.t1 -            117         4    7.5  12.4   1   1   0.00017       4.7    7.3  12.4    38    82    49    93     4   110 0.54 Nuclear RNA-splicing-associated protein
+#
+# Program:         hmmscan
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SCAN
+# Query file:      og_fastas/OG0030291.fa
+# Target file:     /scratch/dfranco/funannotate_db/Pfam-A.hmm
+# Option settings: hmmscan --domtblout pfam/OG0030291_pfam.domtblout --cpu 8 /scratch/dfranco/funannotate_db/Pfam-A.hmm og_fastas/OG0030291.fa 
+# Current dir:     /scratch/dfranco/orthofinder_run2/functional_annotation_local_ogs
+# Date:            Wed Mar 25 16:08:30 2026
+# [ok]

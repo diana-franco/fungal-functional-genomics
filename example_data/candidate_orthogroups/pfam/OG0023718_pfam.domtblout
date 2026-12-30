@@ -1,0 +1,25 @@
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+tRNA-synt_1g         PF09334.18   391 c23303msp2|gene20.t1 -            516   4.6e-83  279.7   0.1   1   1   1.7e-85   1.2e-81  275.1   0.1    23   390     2   347     1   348 0.92 tRNA synthetases class I (M)
+tRNA-synt_1          PF00133.29   414 c23303msp2|gene20.t1 -            516     5e-18   65.7   2.0   1   2   2.5e-10   1.7e-06   27.7   0.7    47   244     2   202     1   211 0.82 tRNA synthetases class I (I, L, M and V)
+tRNA-synt_1          PF00133.29   414 c23303msp2|gene20.t1 -            516     5e-18   65.7   2.0   2   2     3e-11     2e-07   30.7   0.0   301   403   211   312   205   322 0.79 tRNA synthetases class I (I, L, M and V)
+tRNA-synt_1e         PF01406.26   301 c23303msp2|gene20.t1 -            516   2.2e-06   27.9   0.0   1   2   0.00013      0.91    9.4   0.0    32   141     2   111     1   150 0.75 tRNA synthetases class I (C) catalytic domain
+tRNA-synt_1e         PF01406.26   301 c23303msp2|gene20.t1 -            516   2.2e-06   27.9   0.0   2   2     1e-06     0.007   16.4   0.0   234   292   265   324   239   332 0.80 tRNA synthetases class I (C) catalytic domain
+Anticodon_3          PF19303.6    152 c23303msp2|gene20.t1 -            516    0.0089   16.5   0.0   1   1   2.5e-06     0.017   15.6   0.0    16   122   381   492   368   497 0.76 Anticodon binding domain of methionyl tRNA ligase
+tRNA-synt_1g         PF09334.18   391 c2466p11|gene20.t1   -            414   1.9e-83  281.0   0.1   1   1   6.2e-86   5.7e-82  276.1   0.1    23   390     2   347     1   348 0.92 tRNA synthetases class I (M)
+tRNA-synt_1          PF00133.29   414 c2466p11|gene20.t1   -            414   1.5e-18   67.4   1.8   1   3   5.3e-06     0.049   13.0   0.0    47   108     2    61     1    70 0.79 tRNA synthetases class I (I, L, M and V)
+tRNA-synt_1          PF00133.29   414 c2466p11|gene20.t1   -            414   1.5e-18   67.4   1.8   2   3   4.3e-09   3.9e-05   23.2   0.3   110   244    44   202    40   208 0.85 tRNA synthetases class I (I, L, M and V)
+tRNA-synt_1          PF00133.29   414 c2466p11|gene20.t1   -            414   1.5e-18   67.4   1.8   3   3   1.4e-11   1.2e-07   31.4   0.0   301   403   211   312   205   324 0.79 tRNA synthetases class I (I, L, M and V)
+tRNA-synt_1e         PF01406.26   301 c2466p11|gene20.t1   -            414   1.1e-06   28.8   0.0   1   2   6.5e-05       0.6   10.0   0.0    32   141     2   111     1   153 0.76 tRNA synthetases class I (C) catalytic domain
+tRNA-synt_1e         PF01406.26   301 c2466p11|gene20.t1   -            414   1.1e-06   28.8   0.0   2   2   5.5e-07    0.0051   16.8   0.0   234   292   265   324   239   332 0.80 tRNA synthetases class I (C) catalytic domain
+#
+# Program:         hmmscan
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SCAN
+# Query file:      og_fastas/OG0023718.fa
+# Target file:     /scratch/dfranco/funannotate_db/Pfam-A.hmm
+# Option settings: hmmscan --domtblout pfam/OG0023718_pfam.domtblout --cpu 8 /scratch/dfranco/funannotate_db/Pfam-A.hmm og_fastas/OG0023718.fa 
+# Current dir:     /scratch/dfranco/orthofinder_run2/functional_annotation_local_ogs
+# Date:            Wed Mar 25 16:07:27 2026
+# [ok]

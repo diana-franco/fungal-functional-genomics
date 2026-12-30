@@ -1,0 +1,183 @@
+---
+title: "Functional Annotation of Candidate Orthogroups"
+subtitle: "Pfam domain analysis in local Colletotrichum isolates"
+author: "Diana Franco"
+lang: en
+format:
+  gfm:
+    toc: true
+execute:
+  echo: true
+---
+
+## Computational setup
+
+```{r}
+library(dplyr)
+library(purrr)
+library(stringr)
+
+pfam_dir <- "../../example_data/candidate_orthogroups/pfam"
+output_dir <- "../../results/pfam"
+
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+```
+
+### Etape 8- Lire tous les fichiers Pfam
+
+```{r}
+has_hit <- function(f) {
+  x <- readLines(f, warn = FALSE)
+  any(!grepl("^#", x) & nzchar(trimws(x)))
+}
+
+pfam_files <- list.files(
+  pfam_dir,
+  pattern = "_pfam\\.domtblout$",
+  full.names = TRUE
+)
+
+length(pfam_files)
+
+pfam_with_hits <- pfam_files[sapply(pfam_files, has_hit)]
+
+length(pfam_with_hits)
+```
+
+Comment: 6 ortogroups have detected Pfam domains. 30 do not
+
+#### Conclusion: Among the 36 orthogroups specific to the local isolates, only 6 showed detectable Pfam domains, while the majority (30/36) lacked known conserved domains, suggesting a prevalence of lineage-specific or rapidly evolving proteins.
+
+We are now focusing only on the six informational OG
+
+#### Etape 8.1 Les identifier
+
+```{r}
+basename(pfam_with_hits)
+```
+
+#### Etape 8.2 Inspecter un fichier avec read.table
+
+```{r}
+test <- read.table(
+  pfam_with_hits[1],
+  header = FALSE,
+  comment.char = "#",
+  fill = TRUE,
+  stringsAsFactors = FALSE
+)
+
+dim(test)
+head(test)
+```
+
+#### Etape 8.2.1 Remplacer la fonction par celle-ci
+
+```{r}
+parse_pfam <- function(file) {
+  df <- read.table(
+    file,
+    header = FALSE,
+    comment.char = "#",
+    fill = TRUE,
+    stringsAsFactors = FALSE
+  )
+  
+  df <- as.data.frame(df)
+
+  df %>%
+    dplyr::mutate(
+      OG = stringr::str_extract(basename(file), "OG[0-9]+")
+    ) %>%
+    dplyr::transmute(
+      OG = OG,
+      domain = V1,              # nom du domaine Pfam
+      protein = V4,             # protéine requête
+      evalue = as.numeric(V7)   # E-value full sequence
+    )
+}
+```
+
+Puis
+
+```{r}
+pfam_results <- purrr::map_dfr(pfam_with_hits, parse_pfam)
+```
+
+#### Etape 9- Filtrer les hits fiables
+
+```{r}
+pfam_filtered <- pfam_results %>%
+  dplyr::filter(evalue < 1e-5)
+```
+
+#### Etape 10- Résumé par orthogroup
+
+```{r}
+pfam_summary <- pfam_filtered %>%
+  dplyr::group_by(OG) %>%
+  dplyr::summarise(
+    domains = paste(unique(domain), collapse = "; "),
+    n_hits = dplyr::n(),
+    .groups = "drop"
+  )
+
+pfam_summary
+```
+
+#### Overall result: Out of 36 OG: 30 no known domains, 6 annotated, 4 genuinely informative (after filtering)
+
+Among the orthogroups specific to the local isolates, only a small subset exhibited conserved Pfam domains. These included proteins involved in core cellular functions (e.g., translation), intracellular trafficking (Vps5), nuclear transport (Ran-bindind proteins), and regulatory GTPases. The mayority of orthogroups lacked detectable domains, suggesting a predominance of lineage-specific or rapidly evolving proteins".
+
+## Reproducibility check
+
+```{r}
+qc_summary <- data.frame(
+  category = c(
+    "Candidate orthogroups",
+    "Orthogroups without Pfam hits",
+    "Orthogroups with Pfam hits",
+    "Orthogroups retained after filtering"
+  ),
+  count = c(
+    length(pfam_files),
+    length(pfam_files) - length(pfam_with_hits),
+    length(pfam_with_hits),
+    dplyr::n_distinct(pfam_filtered$OG)
+  )
+)
+
+qc_summary
+```
+## Export of annotation results
+
+```{r}
+output_dir <- "../../results/pfam"
+
+dir.create(output_dir, recursive = TRUE,
+           showWarnings = FALSE)
+
+write.table(
+  pfam_results,
+  file.path(output_dir, "pfam_all_hits.tsv"),
+  sep = "\t", row.names = FALSE, quote = FALSE
+)
+
+write.table(
+  pfam_filtered,
+  file.path(output_dir, "pfam_filtered_hits.tsv"),
+  sep = "\t", row.names = FALSE, quote = FALSE
+)
+
+write.table(
+  pfam_summary,
+  file.path(output_dir, "pfam_orthogroup_summary.tsv"),
+  sep = "\t", row.names = FALSE, quote = FALSE
+)
+
+write.table(
+  qc_summary,
+  file.path(output_dir, "pfam_qc_summary.tsv"),
+  sep = "\t", row.names = FALSE, quote = FALSE
+)
+```
