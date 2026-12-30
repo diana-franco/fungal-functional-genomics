@@ -256,12 +256,12 @@ annot_long <- master_plot %>%
   pivot_longer(-tip, names_to = "annotation", values_to = "value") %>%
   mutate(annotation = dplyr::recode(annotation,
             DUF3435_per_1000      = "DUF3435",
-            secreted_per_1000     = "Protéines sécrétées",
-            effectors_per_1000    = "Effecteurs",
-            transporters_per_1000 = "Transporteurs"),
+            secreted_per_1000     = "Secreted proteins",
+            effectors_per_1000    = "Effectors",
+            transporters_per_1000 = "Transporters"),
          annotation = factor(annotation,
-            levels = c("DUF3435", "Protéines sécrétées",
-                       "Effecteurs", "Transporteurs")))
+            levels = c("DUF3435", "Secreted proteins",
+                       "Effectors", "Transporters")))
 
 # CAZymes (comptes bruts, empilés par famille)
 caz_long <- master_plot %>%
@@ -277,9 +277,9 @@ caz_long <- master_plot %>%
 ```{r}
 # Couleurs = palette ggplot par défaut, fixées explicitement pour reproductibilité
 col_annot <- c("DUF3435"             = "#F8766D",
-               "Protéines sécrétées" = "#7CAE00",
-               "Effecteurs"          = "#00BFC4",
-               "Transporteurs"       = "#C77CFF")
+               "Secreted proteins" = "#7CAE00",
+               "Effectors"          = "#00BFC4",
+               "Transporters"       = "#C77CFF")
 col_caz   <- c(GH = "#F8766D", GT = "#B79F00", CE = "#00BA38",
                PL = "#00BFC4", AA = "#619CFF", CBM = "#F564E3")
 
@@ -296,7 +296,7 @@ p_annot <- ggplot(annot_long, aes(x = tip, y = value, fill = annotation)) +
   coord_flip() +
   facet_wrap(~ annotation, nrow = 1, scales = "free_x") +
   scale_fill_manual(values = col_annot) +
-  labs(x = NULL, y = "Nombre pour 1 000 protéines") +
+  labs(x = NULL, y = "Count per 1,000 proteins") +
   theme_bw() +
   theme(axis.text.y  = element_blank(),
         axis.ticks.y = element_blank(),
@@ -308,7 +308,7 @@ p_cazy <- ggplot(caz_long, aes(x = tip, y = value, fill = CAZyme_family)) +
   coord_flip() +
   facet_wrap(~ "CAZymes") +
   scale_fill_manual(values = col_caz) +
-  labs(x = NULL, y = "Nombre de CAZymes", fill = "Famille") +
+  labs(x = NULL, y = "Number of CAZymes", fill = "Family") +
   theme_bw() +
   theme(axis.text.y  = element_blank(),
         axis.ticks.y = element_blank(),
